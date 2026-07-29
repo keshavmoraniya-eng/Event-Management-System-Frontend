@@ -119,17 +119,32 @@ const RegisterPage = () => {
       const data = await response.json()
 
       if (data.success) {
-        setShowSuccessModal(true)  // ✅ Shows the modal
-      } else {
-        setError(data.message || 'Registration failed. Please try again.')
-      }
-    } catch (err) {
-      setError('Cannot connect to server. Please try again.')
-      console.error('Registration error:', err)
-    } finally {
-      setLoading(false)
+      //Navigate to pending approval page with form data
+      navigate('/pending-approval', {
+        state: {
+          formData: formData,
+          // Mock data for display (will be from API in production)
+          buildingName: 'Skyline Residency',
+          unitNumber: `Building ${formData.building}, Unit ${formData.apartmentNo}`,
+          moveInDate: 'Oct 15, 2024',
+          leaseTerm: '12 Months',
+          residentName: formData.fullName,
+          documents: [
+            { name: 'Rent_Agreement_Signed.pdf', icon: 'description' },
+            { name: 'Govt_ID_Proof.jpeg', icon: 'badge' }
+          ]
+        }
+      })
+    } else {
+      setError(data.message || 'Registration failed. Please try again.')
     }
+  } catch (err) {
+    setError('Cannot connect to server. Please try again.')
+    console.error('Registration error:', err)
+  } finally {
+    setLoading(false)
   }
+}
 
   // Go to login after success
   const goToLogin = () => {

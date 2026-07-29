@@ -6,6 +6,7 @@ import Loader from '../components/common/Loader'
 const LoginPage = lazy(() => import('../pages/auth/LoginPage'))
 const RegisterPage = lazy(() => import('../pages/auth/RegisterPage'))
 const VerifyOtpPage = lazy(() => import('../pages/auth/VerifyOtpPage'))
+const PendingApprovalPage = lazy(() => import('../pages/auth/PendingApprovalPage'))
 const RentalDashboard = lazy(() => import('../pages/rental/RentalDashboard'))
 const ManagerDashboard = lazy(() => import('../pages/manager/ManagerDashboard'))
 const OwnerDashboard = lazy(() => import('../pages/owner/OwnerDashboard'))
@@ -19,6 +20,7 @@ const AppRoutes = () => {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/verify-otp" element={<VerifyOtpPage />} />
+        <Route path="/pending-approval" element={<PendingApprovalPage/>} />
         <Route path="/rental/*" element={<RentalDashboard />} />
         <Route path="/manager/*" element={<ManagerDashboard />} />
         <Route path="/owner/*" element={<OwnerDashboard />} />
