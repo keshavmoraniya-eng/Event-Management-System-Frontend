@@ -136,15 +136,16 @@ const LoginPage = () => {
               </button>
             </form>
 
-            <div className="mt-8 pt-6 border-t border-gray-200 text-center">
-              <p className="text-sm text-gray-600 mb-2">New to UrbanNexus?</p>
-              <Link
-                to="/register"
-                className="text-sm font-medium text-blue-900 hover:underline"
-              >
-                Create an account
-              </Link>
+            {/* Add Register Link */}
+            <div className="mt-6 text-center">
+              <p className="text-sm text-gray-600">
+                New to UrbanNexus?{' '}
+                <Link to="/register" className="text-blue-900 font-medium hover:underline">
+                  Create an account
+                </Link>
+              </p>
             </div>
+
           </div>
 
           <div className="mt-6 text-center">
